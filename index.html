@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management app</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-50 font-sans text-sm text-gray-800 leading-relaxed">
+    
+    <!-- Main App Container -->
+    <div id="task-management-app" class="min-h-screen flex flex-col">
+        
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center shadow-sm sticky top-0 z-50">
+            <h1 class="text-xl font-semibold text-gray-900">Task Management</h1>
+        </header>
+
+        <!-- Action Bar -->
+        <div class="bg-white border-b border-gray-200 px-8 py-4 flex flex-wrap gap-4 items-center">
+            <!-- Add Task Button -->
+            <button id="add-task-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-blue-500 text-white border border-blue-500 rounded-lg text-sm font-medium hover:bg-blue-600 hover:border-blue-600 transition-colors duration-150 whitespace-nowrap">
+                <span class="text-lg">+</span>
+                Add New Task
+            </button>
+            
+            <!-- Search Input -->
+            <div class="relative min-w-64">
+                <input 
+                    id="task-search" 
+                    type="search" 
+                    placeholder="Search tasks..." 
+                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-100 transition-all duration-150"
+                >
+                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+
+            <!-- Filter Dropdowns -->
+            <select id="status-filter" class="min-w-32 px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-100 transition-all duration-150">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+            </select>
+
+            <select id="assignee-filter" class="min-w-32 px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-100 transition-all duration-150">
+                <option value="">All Assignees</option>
+            </select>
+
+            <select id="priority-filter" class="min-w-32 px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-100 transition-all duration-150">
+                <option value="">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-8 p-8 max-w-7xl mx-auto w-full">
+            
+            <!-- Task Section -->
+            <div class="min-h-96">
+                <!-- Loading Indicator -->
+                <div id="loading-indicator" class="hidden flex-col items-center justify-center gap-4 p-16 text-gray-500">
+                    <div class="w-8 h-8 border-2 border-gray-200 border-t-blue-500 rounded-full animate-spin"></div>
+                    <span>Loading tasks...</span>
+                </div>
+
+                <!-- Task List Container -->
+                <div id="task-list-container" class="flex flex-col gap-4">
+                    <!-- Tasks will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="flex flex-col gap-6 order-first lg:order-last">
+                <!-- Task Stats -->
+                <div id="task-stats" class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-base font-semibold text-gray-900 mb-4">Task Overview</h3>
+                    <!-- Stats will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+  <script src="js/app.js" type="module" defer></script>
+</body>
+</html>
